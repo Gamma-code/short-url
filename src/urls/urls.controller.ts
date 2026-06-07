@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { UrlsService } from './urls.service';
 import { CreateUrlDto } from './dto/create-url.dto';
-
+import { Query } from '@nestjs/common';
 
 @Controller('api/urls')
 export class UrlsController {
@@ -31,6 +31,11 @@ export class UrlsController {
     return { url: url.originalUrl, statusCode: 302 };
   }
 
+  
+  @Get()
+  getUserUrls(@Query('email') email: string) {
+    return this.urlsService.getUserUrls(email);
+  }
   
   @Patch(':id/deactivate')
   deactivate(@Param('id', ParseIntPipe) id: number) {

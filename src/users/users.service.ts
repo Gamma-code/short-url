@@ -12,14 +12,17 @@ import { User } from './entities/user.entity';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { VerifyDto } from './dto/verify.dto';
+import { JwtService } from '@nestjs/jwt';
+
 
 @Injectable()
 export class UsersService {
   
   constructor(
-    @InjectRepository(User)
-    private readonly usersRepo: Repository<User>,
-  ) {}
+  @InjectRepository(User)
+  private readonly usersRepo: Repository<User>,
+  private readonly jwtService: JwtService,
+) {}
 
   
   async register(dto: RegisterDto) {
@@ -77,7 +80,14 @@ export class UsersService {
       throw new UnauthorizedException('Debes verificar tu cuenta primero');
     }
 
-    return { message: 'Usuario válido', userId: user.id };
+    const payload = {
+      sub: user.id,
+      email: user.email,
+    };
+
+    return {
+      accessToken: await this.jwtService.signAsync(payload),
+    };
   }
 
   

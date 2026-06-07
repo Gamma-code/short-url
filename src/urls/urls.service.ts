@@ -107,6 +107,19 @@ export class UrlsService {
     return { message: 'URL desactivada', id: url.id };
   }
 
+
+
+  async getUserUrls(email: string) {
+  const user = await this.usersService.findByEmail(email);
+
+  return this.urlsRepo.find({
+    where: {
+      user: {
+        id: user.id,
+      },
+    },
+  });
+}
   
   async activate(id: number) {
     const url = await this.urlsRepo.findOne({ where: { id } });

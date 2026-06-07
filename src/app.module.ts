@@ -24,7 +24,7 @@ import { Payment } from './payments/entities/payment.entity';
         password: config.get('DB_PASS', 'postgres'),
         database: config.get('DB_NAME', 'url_shortener'),
         entities: [User, Url, Subscription, Payment],
-        synchronize: true, // solo en desarrollo
+        synchronize: true, 
       }),
       inject: [ConfigService],
     }),
