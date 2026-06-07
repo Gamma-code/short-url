@@ -3,31 +3,42 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
+  UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
+import { Url } from '../../urls/entities/url.entity';
+import { Subscription } from '../../subscriptions/entities/subscription.entity';
+import { Payment } from '../../payments/entities/payment.entity';
 
-@Entity()
+@Entity('users')
 export class User {
-  // ID autoincremental
   @PrimaryGeneratedColumn()
   id!: number;
 
-  // Email único
   @Column({ type: 'varchar', unique: true })
   email!: string;
 
-  // Contraseña encriptada 
   @Column({ type: 'varchar' })
   password!: string;
 
-  // Usuario verificado o no
   @Column({ type: 'boolean', default: false })
   isVerified!: boolean;
 
-  // Código de verificación (nullable)
   @Column({ type: 'varchar', nullable: true })
   verificationCode!: string | null;
 
-  // Fecha de creación automática
+  @OneToMany(() => Url, (url) => url.user)
+  urls!: Url[];
+
+  @OneToMany(() => Subscription, (sub) => sub.user)
+  subscriptions!: Subscription[];
+
+  @OneToMany(() => Payment, (pay) => pay.user)
+  payments!: Payment[];
+
   @CreateDateColumn({ type: 'timestamp' })
   createdAt!: Date;
+
+  @UpdateDateColumn({ type: 'timestamp' })
+  updatedAt!: Date;
 }

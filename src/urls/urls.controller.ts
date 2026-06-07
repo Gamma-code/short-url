@@ -12,7 +12,7 @@ import { UrlsService } from './urls.service';
 import { CreateUrlDto } from './dto/create-url.dto';
 
 
-@Controller('url')
+@Controller('api/urls')
 export class UrlsController {
   constructor(private readonly urlsService: UrlsService) {}
 

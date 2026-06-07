@@ -4,7 +4,7 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { VerifyDto } from './dto/verify.dto';
 
-@Controller('users')
+@Controller('api/auth')
 export class UsersController {
 
 
